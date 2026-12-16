@@ -29,11 +29,7 @@
 <p>Merci pour votre intérêt. Le secrétariat du CSP DAV-AMEN vous contactera dans les meilleurs délais.</p>
 </div>
 
-<form id="form-visite" method="POST" action="https://formsubmit.co/ajax/davamen1@yahoo.fr">
-
-<input type="hidden" name="_subject" value="Nouvelle demande de visite - CSP DAV-AMEN">
-<input type="text" name="_honey" style="display:none">
-
+<form id="form-visite" method="post" action="">
 <div class="champ"><label for="parent">Nom du parent ou tuteur *</label><input id="parent" name="parent" required minlength="2" maxlength="80" autocomplete="name"></div>
 <div class="champ"><label for="tel">Téléphone / WhatsApp *</label><input id="tel" name="tel" type="tel" required minlength="8" maxlength="20" autocomplete="tel"></div>
 <div class="champ"><label for="mail">E-mail (facultatif)</label><input id="mail" name="mail" type="email" autocomplete="email"></div>
@@ -41,7 +37,7 @@
 <div class="champ"><label for="classe">Classe souhaitée</label><select id="classe" name="classe"><option>Maternelle 1</option><option>Maternelle 2</option><option>CI</option><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1re</option><option>Terminale</option></select></div>
 <div class="champ"><label for="campus">Campus souhaité</label><select id="campus" name="campus"><option>Peu importe</option><option>Siège — Golo-Kpossounhoué</option><option>Annexe — Golo-Adjamè</option></select></div>
 <div class="champ pl"><label for="msg">Votre message</label><textarea id="msg" name="msg" rows="3" maxlength="600" placeholder="Questions sur les frais, les horaires, le transport…"></textarea></div>
-<div class="pl"><button class="btn btn--or" id="bouton-visite" type="submit">Envoyer ma demande</button></div>
+<div class="pl"><button class="btn btn--or" type="submit">Envoyer ma demande</button></div>
 </form>
 
 <p class="petit" style="margin-top:1.2rem">Pour une demande immédiate, appelez le <a href="tel:0195194729">01 95 19 47 29</a>.</p></div>
@@ -71,45 +67,18 @@
 <p class="leg2">© 2026 CSP Dav-Amen — Abomey-Calavi, Bénin. Tous droits réservés.</p></div></footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const formulaire = document.getElementById("form-visite");
+document.getElementById("form-visite").addEventListener("submit", function(event) {
+  event.preventDefault();
+
   const notification = document.getElementById("notification-visite");
-  const bouton = document.getElementById("bouton-visite");
 
-  formulaire.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  this.reset();
 
-    bouton.disabled = true;
-    bouton.textContent = "Envoi en cours...";
+  notification.hidden = false;
 
-    try {
-      const reponse = await fetch(formulaire.action, {
-        method: "POST",
-        body: new FormData(formulaire),
-        headers: {
-          "Accept": "application/json"
-        }
-      });
-
-      const resultat = await reponse.json();
-
-      if (reponse.ok && resultat.success) {
-        formulaire.reset();
-        notification.hidden = false;
-        notification.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      } else {
-        throw new Error("L'envoi a échoué.");
-      }
-
-    } catch (erreur) {
-      alert("Impossible d'envoyer votre demande pour le moment. Veuillez réessayer ou nous contacter par téléphone au 01 95 19 47 29.");
-    } finally {
-      bouton.disabled = false;
-      bouton.textContent = "Envoyer ma demande";
-    }
+  notification.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
   });
 });
 </script>

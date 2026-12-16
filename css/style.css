@@ -429,7 +429,8 @@ a,.btn,button{transition:color .25s ease,background-color .25s ease,transform .3
 
 
 
-/* Notification de succès - Formulaire de visite */
+/* Notification de succès - Demande de visite */
+
 .notification-succes {
   background: #e8f7ed;
   border: 1px solid #23864b;
